@@ -66,7 +66,6 @@ func build_xr_rig():
 	right_hand.add_child(ray)
 
 func build_oculus_boot_screen():
-	# Classic White Oval Oculus Logo Ring built procedurally
 	boot_mat = StandardMaterial3D.new()
 	boot_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	boot_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -202,8 +201,7 @@ func _process(delta):
 
 	var t = Time.get_time_dict_from_system()
 	clock_label.text = "%02d:%02d" % [t.hour, t.minute]
-	var pct = OS.get_power_percent_left()
-	battery_label.text = str(pct if pct >= 0 else 100) + "%"
+	battery_label.text = "100%"
 
 func _on_trigger_pressed(btn_name: String):
 	if booting or btn_name != "trigger_click":
