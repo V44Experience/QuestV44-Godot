@@ -7,10 +7,13 @@ jobs:
       image: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Android SDK & Keystore
+      - name: Setup Android SDK, Templates & Keystore
         run: |
           mkdir -p ~/.local/share/godot/export_templates
           cp -rn /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ || true
+          mkdir -p android/build
+          unzip -q ~/.local/share/godot/export_templates/4.3.stable/android_source.zip -d android/build
+          touch android/build/.gdignore
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
           mkdir -p ~/.config/godot
           JAVA_PATH=$(dirname $(dirname $(readlink -f $(which javac))))
