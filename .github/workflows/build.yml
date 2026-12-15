@@ -1,0 +1,18 @@
+name: Build Godot Quest APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export Quest VR APK
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ || true
+          godot --headless --verbose --export-debug "Android" QuestV44.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuestV44-APK
+          path: QuestV44.apk
